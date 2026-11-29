@@ -112,6 +112,29 @@ export function LeagueApp({ competition }: { competition: Competition }) {
           {view === "clubs" && <ClubRosters clubs={visibleClubs} players={filteredPlayers} photos={filteredPhotos} selectedClub={selectedClub} onSelect={setSelectedClub} />}
         </section>
 
+        {competition === "cup" && (
+          <section className="content-section" id="apertura-2026" aria-labelledby="cup-apertura-title">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow"><span /> LIFI Cup · Archivo de la temporada</p>
+                <h2 id="cup-apertura-title">Posiciones Torneo de Apertura 2026</h2>
+              </div>
+            </div>
+            <figure style={{ margin: "0 auto", maxWidth: 680 }}>
+              <a href="/news/lifi-cup-apertura-2026.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagen de posiciones del Apertura 2026 en tamaño completo">
+                <Image
+                  src="/news/lifi-cup-apertura-2026.jpeg"
+                  alt="Podios Apertura LIFI Cup 2026. Pre-Peque: Diablos Rojos, Estadio Israelita, Club D. Manquehue. Peque: Stadio Italiano, Club D. Manquehue, Estadio Español. Mini: U. San Sebastián, Club Alumni, Club D. Manquehue."
+                  width={1058}
+                  height={1424}
+                  sizes="(max-width: 720px) 100vw, 680px"
+                  style={{ display: "block", width: "100%", height: "auto", borderRadius: 12 }}
+                />
+              </a>
+            </figure>
+          </section>
+        )}
+
         {competition === "league" && <LifiHistory />}
         {competition === "lff" && <LffHistory />}
       </main>
