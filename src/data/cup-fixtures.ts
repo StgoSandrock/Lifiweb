@@ -13,6 +13,9 @@ const WEEK_BY_ROUND: Readonly<Record<number, string>> = {
 };
 
 const CUP_RESULT_OVERRIDES: Readonly<Record<string, readonly [number, number]>> = {
+  "cup-2026-mini-f9-p1": [3, 0],
+  "cup-2026-pre-peque-f9-p2": [1, 9],
+  "cup-2026-pre-peque-f4-p4": [4, 2],
   // PRE PEQUE
   "cup-2026-pre-peque-f1-p1": [0, 8],
   "cup-2026-pre-peque-f1-p3": [3, 2],
