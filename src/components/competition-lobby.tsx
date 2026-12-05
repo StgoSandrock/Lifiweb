@@ -88,6 +88,24 @@ export function CompetitionLobby() {
           ))}
         </div>
         <p className="lobby-hint">Elige una competencia para ver su información oficial.</p>
+        <section id="podios-2026" aria-labelledby="lobby-podios-title" style={{ margin: "48px auto 0", maxWidth: 800, textAlign: "center" }}>
+          <p className="competition-kicker" style={{ color: "#f7c600", margin: "0 0 8px" }}>LIFI Liga · Temporada 2026</p>
+          <h2 id="lobby-podios-title" style={{ fontSize: "clamp(1.35rem, 3vw, 2rem)", margin: "0 0 20px" }}>Podios Apertura y Clausura 2026</h2>
+          <figure style={{ margin: 0 }}>
+            <a href="/news/lifi-liga-podios-2026.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagen de los podios 2026 en tamaño completo">
+              <Image
+                src="/news/lifi-liga-podios-2026.jpeg"
+                alt="Podios LIFI Liga 2026: Apertura y Clausura, categorías Pre Peque, Peque, Mini, Infantil e Intermedia."
+                width={938}
+                height={1071}
+                sizes="(max-width: 840px) 100vw, 800px"
+                style={{ display: "block", width: "100%", height: "auto", borderRadius: 12 }}
+                unoptimized
+              />
+            </a>
+          </figure>
+          <Link href="/liga#podios-2026" style={{ display: "inline-block", marginTop: 18, color: "#fff", textDecoration: "underline" }}>Ver en LIFI Liga</Link>
+        </section>
       </section>
     </main>
   );
