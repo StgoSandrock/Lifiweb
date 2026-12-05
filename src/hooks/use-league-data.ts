@@ -118,8 +118,9 @@ export function mergePlayersWithOfficialStats(livePlayers: Player[]) {
   return [...merged.values()];
 }
 
-export function useLeagueData() {
-  const [matches, setMatches] = useState<Match[]>(fallbackMatches);
+export function useLeagueData(excludeCupRound99 = false) {
+  const [allMatches, setMatches] = useState<Match[]>(fallbackMatches);
+  const matches = useMemo(() => excludeCupRound99 ? allMatches.filter((match) => !(match.competition === "cup" && match.round === 99)) : allMatches, [allMatches, excludeCupRound99]);
   const [rawPlayers, setRawPlayers] = useState<Player[]>([]);
   const [photos, setPhotos] = useState<TeamPhoto[]>(SEEDED_TEAM_PHOTOS);
   const [teams, setTeams] = useState<TeamRegistration[]>([]);

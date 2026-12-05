@@ -10,6 +10,7 @@ import {
   deleteDoc,
   doc,
   getDoc,
+  getDocsFromServer,
   runTransaction,
   serverTimestamp,
   setDoc,
@@ -18,6 +19,7 @@ import {
 import { deleteObject, getDownloadURL, ref, uploadBytes } from "firebase/storage";
 import { firebaseArtifactId, firebaseAuth, firebaseDb, firebaseStorage } from "@/lib/firebase/client";
 import { matchInputSchema, playerInputSchema } from "@/lib/validation";
+import { fromFirestoreMatch } from "@/lib/firebase/adapters";
 import { assertCurrentVersion, scoreFromGoalEvents } from "@/lib/goal-events";
 import type { CategoryId, Competition, GoalEvent, Match, Player, TeamPhoto, TeamRegistration } from "@/types/domain";
 
@@ -125,6 +127,29 @@ export async function saveMatchResult(input: { match: Match; goalEvents: GoalEve
     throw error;
   }
 }
+// Remove only LIFI Cup records shown as round 99, including legacy unnumbered fixtures.
+export async function deleteCupRound99(user: User) {
+  if (!(await isStaffUser(user))) throw new Error("Sesión Staff no autorizada.");
+  const snapshot = await getDocsFromServer(dataCollection("partidos"));
+  const isRound99 = (id: string, data: Record<string, unknown>) => {
+    const match = fromFirestoreMatch(id, data);
+    return match?.competition === "cup" && match.round === 99;
+  };
+  const candidates = snapshot.docs.filter((item) => isRound99(item.id, item.data()));
+  let deleted = 0;
+  for (let offset = 0; offset < candidates.length; offset += 100) {
+    const refs = candidates.slice(offset, offset + 100).map((item) => item.ref);
+    deleted += await runTransaction(firebaseDb, async (transaction) => {
+      const current = await Promise.all(refs.map((ref) => transaction.get(ref)));
+      const targets = current.filter((item) => item.exists() && isRound99(item.id, item.data()!));
+      for (const item of targets) transaction.delete(item.ref);
+      return targets.length;
+    });
+  }
+  const remaining = await getDocsFromServer(dataCollection("partidos"));
+  return { deleted, remaining: remaining.docs.filter((item) => isRound99(item.id, item.data())).length };
+}
+
 export async function deleteMatch(matchId: string, user: User) {
   if (!(await isStaffUser(user))) throw new Error("Sesión Staff no autorizada.");
   await deleteDoc(doc(dataCollection("partidos"), matchId));

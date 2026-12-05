@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { categoriesForCompetition, clubsForCompetition } from "@/config/league";
 import { SiteHeader } from "@/components/site-header";
 import { useLeagueData } from "@/hooks/use-league-data";
-import { deleteMatch, isStaffUser, observeStaffUser, saveMatch, signInStaff, signOutStaff } from "@/lib/firebase/staff";
+import { deleteCupRound99, deleteMatch, isStaffUser, observeStaffUser, saveMatch, signInStaff, signOutStaff } from "@/lib/firebase/staff";
 import type { CategoryId, Competition, Match } from "@/types/domain";
 
 type Notice = { kind: "success" | "error"; message: string } | null;
@@ -41,6 +41,7 @@ export function StaffMatchManager() {
   const [competition, setCompetition] = useState<Competition>("league");
   const [category, setCategory] = useState<CategoryId>("pre-peque");
   const [creating, setCreating] = useState<Match | null>(null);
+  const [deletingRound99, setDeletingRound99] = useState(false);
 
   useEffect(() => observeStaffUser(async (candidate) => {
     setUser(candidate && await isStaffUser(candidate) ? candidate : null);
@@ -56,6 +57,19 @@ export function StaffMatchManager() {
   if (checking) return <main className="route-state"><LoaderCircle className="spin" /><h1>Verificando sesión Staff…</h1></main>;
   if (!user) return <StaffLogin />;
 
+  const cupRound99Count = matches.filter((match) => match.competition === "cup" && match.round === 99).length;
+  async function purgeCupRound99() {
+    if (!user || deletingRound99 || status !== "live") return;
+    if (!window.confirm("¿Eliminar de Firestore todos los partidos de fecha 99 de LIFI Cup, en todas sus categorías? Se conservarán las demás fechas y competiciones.")) return;
+    setDeletingRound99(true);
+    try {
+      const { deleted, remaining } = await deleteCupRound99(user);
+      setNotice({ kind: remaining ? "error" : "success", message: remaining ? `${deleted} partidos eliminados. Quedan ${remaining} registros de fecha 99; vuelve a ejecutar la limpieza.` : `${deleted} partidos de fecha 99 eliminados de Firestore. No quedan registros de esa fecha en LIFI Cup.` });
+    } catch (error) {
+      setNotice({ kind: "error", message: error instanceof Error ? error.message : "No fue posible completar la limpieza. Comprueba la conexión antes de reintentar." });
+    } finally { setDeletingRound99(false); }
+  }
+
   return <><SiteHeader /><main className="staff-page">
     <header className="staff-heading">
       <div><p className="eyebrow"><span /> Administración Firestore</p><h1>Partidos y fixture</h1><p>Crea, edita o elimina partidos sin modificar GitHub ni volver a desplegar la web.</p></div>
@@ -69,6 +83,7 @@ export function StaffMatchManager() {
       <div className="field"><label htmlFor="match-admin-competition">Competencia</label><select id="match-admin-competition" value={competition} onChange={(event) => { const next = event.target.value as Competition; setCompetition(next); setCategory(next === "lff" ? "superior" : "pre-peque"); setCreating(null); }}><option value="league">Liga · Clausura</option><option value="cup">LIFI Cup</option><option value="lff">LFF</option></select></div>
       <div className="field"><label htmlFor="match-admin-category">Categoría</label><select id="match-admin-category" value={category} onChange={(event) => { setCategory(event.target.value as CategoryId); setCreating(null); }}>{categories.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.birthYears}</option>)}</select></div>
       <button className="primary-button" type="button" disabled={status !== "live"} onClick={() => setCreating(emptyMatch(competition, category, selectedMatches.length + 1))}><Plus /> Crear partido</button>
+      {competition === "cup" && <button className="secondary-button" type="button" disabled={status !== "live" || deletingRound99} onClick={purgeCupRound99}>{deletingRound99 ? <LoaderCircle className="spin" /> : <Trash2 />} Eliminar fecha 99 ({cupRound99Count})</button>}
       <span className={`data-status ${status}`}>{status === "live" ? "Firebase conectado" : "Datos de respaldo"}</span>
     </div>
 

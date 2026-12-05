@@ -23,7 +23,7 @@ import { LFF_LOGO_DATA_URL } from "@/config/lff-logo";
 type View = "standings" | "fixture" | "clubs";
 
 export function LeagueApp({ competition }: { competition: Competition }) {
-  const { matches: liveMatches, players, photos, teams, status, error } = useLeagueData();
+  const { matches: liveMatches, players, photos, teams, status, error } = useLeagueData(true);
   const matches = useMemo(() => competition === "league" ? finalPublicLeagueMatches(liveMatches) : liveMatches, [competition, liveMatches]);
   const [category, setCategory] = useState<CategoryId>(() => competition === "lff" ? "superior" : "pre-peque");
   const [view, setView] = useState<View>("standings");
