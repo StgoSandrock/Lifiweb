@@ -41,6 +41,7 @@ const CUP_RESULT_OVERRIDES: Readonly<Record<string, readonly [number, number]>> 
   "cup-2026-pre-peque-f9-p1": [2, 7],
   "cup-2026-pre-peque-f7-p4": [0, 3],
   // PEQUE
+  "cup-2026-peque-f3-p4": [3, 1],
   "cup-2026-peque-f1-p1": [2, 2],
   "cup-2026-peque-f1-p2": [4, 2],
   "cup-2026-peque-f1-p3": [3, 2],
@@ -74,6 +75,7 @@ const CUP_RESULT_OVERRIDES: Readonly<Record<string, readonly [number, number]>> 
   "cup-2026-peque-f7-p5": [3, 5],
   "cup-2026-peque-f9-p2": [3, 3],
   // MINI
+  "cup-2026-mini-f8-p4": [0, 3],
   "cup-2026-mini-f1-p3": [3, 2],
   "cup-2026-mini-f1-p4": [1, 2],
   "cup-2026-mini-f2-p2": [3, 3],
@@ -85,7 +87,7 @@ const CUP_RESULT_OVERRIDES: Readonly<Record<string, readonly [number, number]>> 
   "cup-2026-mini-f4-p2": [3, 1],
   "cup-2026-mini-f4-p3": [2, 1],
   "cup-2026-mini-f5-p2": [4, 1],
-  "cup-2026-mini-f5-p4": [0, 2],
+  "cup-2026-mini-f5-p4": [2, 1],
   "cup-2026-mini-f6-p4": [1, 1],
   "cup-2026-mini-f7-p4": [5, 2],
   "cup-2026-mini-f8-p1": [4, 2],
@@ -103,10 +105,10 @@ const CUP_RESULT_OVERRIDES: Readonly<Record<string, readonly [number, number]>> 
   "cup-2026-mini-f5-p3": [4, 1],
   // INFANTIL
   "cup-2026-infantil-f1-p1": [1, 1],
-  "cup-2026-infantil-f1-p2": [3, 0],
+  "cup-2026-infantil-f1-p2": [3, 2],
   "cup-2026-infantil-f2-p1": [0, 1],
   "cup-2026-infantil-f2-p2": [5, 2],
-  "cup-2026-infantil-f3-p2": [0, 1],
+  "cup-2026-infantil-f3-p2": [1, 3],
   "cup-2026-infantil-f4-p1": [3, 1],
   "cup-2026-infantil-f4-p2": [0, 3],
   "cup-2026-infantil-f6-p2": [1, 0],
