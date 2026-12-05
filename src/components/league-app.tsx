@@ -13,6 +13,7 @@ import { TeamGallery } from "@/components/team-gallery";
 import { LffHistory } from "@/components/lff-history";
 import { LifiHistory } from "@/components/lifi-history";
 import { calculateStandings } from "@/lib/standings";
+import { finalPublicLeagueMatches } from "@/lib/final-league-results";
 import { LFF_OFFICIAL_STANDINGS } from "@/data/lff-standings";
 import { foldText, getClub } from "@/lib/text";
 import { useLeagueData } from "@/hooks/use-league-data";
@@ -22,7 +23,8 @@ import { LFF_LOGO_DATA_URL } from "@/config/lff-logo";
 type View = "standings" | "fixture" | "clubs";
 
 export function LeagueApp({ competition }: { competition: Competition }) {
-  const { matches, players, photos, teams, status, error } = useLeagueData();
+  const { matches: liveMatches, players, photos, teams, status, error } = useLeagueData();
+  const matches = useMemo(() => competition === "league" ? finalPublicLeagueMatches(liveMatches) : liveMatches, [competition, liveMatches]);
   const [category, setCategory] = useState<CategoryId>(() => competition === "lff" ? "superior" : "pre-peque");
   const [view, setView] = useState<View>("standings");
   const [selectedClub, setSelectedClub] = useState<string | null>(null);
@@ -32,8 +34,8 @@ export function LeagueApp({ competition }: { competition: Competition }) {
   const categories = categoriesForCompetition(competition);
   const visibleClubs = useMemo(() => {
     const managed = teams.filter((team) => team.competition === competition && team.category === category && team.active).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, "es"));
-    if (managed.length) return managed;
     if (competition === "league") return CLUBS;
+    if (managed.length) return managed;
     if (competition === "lff") return LFF_CLUBS;
     const registered = CUP_CLUBS_BY_CATEGORY[category];
     if (registered?.length) return registered;
