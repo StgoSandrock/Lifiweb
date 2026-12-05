@@ -137,6 +137,30 @@ export function LeagueApp({ competition }: { competition: Competition }) {
           </section>
         )}
 
+        {competition === "league" && (
+          <section className="content-section" id="podios-2026" aria-labelledby="league-podios-title">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow"><span /> LIFI Liga · Temporada 2026</p>
+                <h2 id="league-podios-title">Podios Apertura y Clausura 2026</h2>
+              </div>
+            </div>
+            <figure style={{ margin: "0 auto", maxWidth: 800 }}>
+              <a href="/news/lifi-liga-podios-2026.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagen de los podios 2026 en tamaño completo">
+                <Image
+                  src="/news/lifi-liga-podios-2026.jpeg"
+                  alt="Podios LIFI Liga 2026: Apertura y Clausura, categorías Pre Peque, Peque, Mini, Infantil e Intermedia."
+                  width={938}
+                  height={1071}
+                  sizes="(max-width: 840px) 100vw, 800px"
+                  style={{ display: "block", width: "100%", height: "auto", borderRadius: 12 }}
+                  unoptimized
+                />
+              </a>
+            </figure>
+          </section>
+        )}
+
         {competition === "league" && <LifiHistory />}
         {competition === "lff" && <LffHistory />}
       </main>
