@@ -1,7 +1,9 @@
 import { ClubMark } from "@/components/club-mark";
+import type { CategoryId } from "@/types/domain";
 
 const FINAL_STANDINGS = [
   {
+    categoryId: "infantil",
     category: "Infantil",
     rows: [
       ["Manquehue", 6, 10, 14],
@@ -11,6 +13,7 @@ const FINAL_STANDINGS = [
     ],
   },
   {
+    categoryId: "pre-peque",
     category: "Pre-Peque",
     rows: [
       ["Alumni", 8, 26, 21],
@@ -25,6 +28,7 @@ const FINAL_STANDINGS = [
     ],
   },
   {
+    categoryId: "mini",
     category: "Mini",
     rows: [
       ["Manquehue", 8, 25, 22],
@@ -39,6 +43,7 @@ const FINAL_STANDINGS = [
     ],
   },
   {
+    categoryId: "peque",
     category: "Peque",
     rows: [
       ["S. Italiano", 9, 38, 22],
@@ -55,48 +60,50 @@ const FINAL_STANDINGS = [
   },
 ] as const;
 
-export function CupFinalStandings() {
+export function CupFinalStandings({ category }: { category: CategoryId }) {
+  const finalStanding = FINAL_STANDINGS.find((item) => item.categoryId === category);
+
+  if (!finalStanding) return null;
+
   return (
     <section className="content-section cup-final-section" id="tablas-finales-2026" aria-labelledby="cup-final-standings-title">
       <div className="section-heading">
         <div>
           <p className="eyebrow"><span /> LIFI Cup · Clausura 2026</p>
-          <h2 id="cup-final-standings-title">Tablas finales oficiales</h2>
+          <h2 id="cup-final-standings-title">Tabla final oficial · {finalStanding.category}</h2>
         </div>
       </div>
       <div className="cup-final-list">
-        {FINAL_STANDINGS.map(({ category, rows }) => (
-          <article className="cup-final-category" key={category}>
-            <div className="cup-final-category-heading">
-              <h3>{category}</h3>
-              <span>Tabla general</span>
-            </div>
-            <div className="standings-wrap">
-              <table className="standings-table cup-final-table">
-                <caption className="sr-only">Tabla final LIFI Cup ${category} Clausura 2026</caption>
-                <thead>
-                  <tr><th>Pos.</th><th>Club</th><th>PJ</th><th>DG</th><th>PTS</th></tr>
-                </thead>
-                <tbody>
-                  {rows.map(([team, played, difference, points], index) => (
-                    <tr key={team}>
-                      <td data-label="Pos.">{index + 1}</td>
-                      <th scope="row">
-                        <span className="club-cell">
-                          <span className="mark-shell"><ClubMark name={team} size={42} /></span>
-                          <span>{team}</span>
-                        </span>
-                      </th>
-                      <td data-label="PJ">{played}</td>
-                      <td data-label="DG">{difference}</td>
-                      <td data-label="PTS" className="points">{points}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </article>
-        ))}
+        <article className="cup-final-category" key={finalStanding.categoryId}>
+          <div className="cup-final-category-heading">
+            <h3>{finalStanding.category}</h3>
+            <span>Tabla general</span>
+          </div>
+          <div className="standings-wrap">
+            <table className="standings-table cup-final-table">
+              <caption className="sr-only">Tabla final LIFI Cup {finalStanding.category} Clausura 2026</caption>
+              <thead>
+                <tr><th>Pos.</th><th>Club</th><th>PJ</th><th>DG</th><th>PTS</th></tr>
+              </thead>
+              <tbody>
+                {finalStanding.rows.map(([team, played, difference, points], index) => (
+                  <tr key={team}>
+                    <td data-label="Pos.">{index + 1}</td>
+                    <th scope="row">
+                      <span className="club-cell">
+                        <span className="mark-shell"><ClubMark name={team} size={42} /></span>
+                        <span>{team}</span>
+                      </span>
+                    </th>
+                    <td data-label="PJ">{played}</td>
+                    <td data-label="DG">{difference}</td>
+                    <td data-label="PTS" className="points">{points}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </article>
       </div>
       <style jsx>{`
         .cup-final-section { padding-top: 54px; }
