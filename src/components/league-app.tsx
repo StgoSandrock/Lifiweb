@@ -100,6 +100,8 @@ export function LeagueApp({ competition }: { competition: Competition }) {
           </div>
         </section>
 
+        {competition === "cup" && <CupFinalStandings />}
+
         <section className="content-section" id={view === "fixture" ? "fixture" : view === "clubs" ? "clubes" : "posiciones"}>
           <div className="section-heading">
             <div><p className="eyebrow"><span /> {copy.name} · {categories.find((item) => item.id === category)?.name}</p><h2>{view === "standings" ? "Tabla de posiciones" : view === "fixture" ? "Fixture oficial" : competition === "lff" ? "Equipos y galerías" : "Clubes y planteles"}</h2></div>
@@ -137,8 +139,6 @@ export function LeagueApp({ competition }: { competition: Competition }) {
             </figure>
           </section>
         )}
-
-        {competition === "cup" && <CupFinalStandings />}
 
         {competition === "league" && (
           <section className="content-section" id="podios-2026" aria-labelledby="league-podios-title">
