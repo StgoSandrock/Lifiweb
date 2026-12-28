@@ -8,6 +8,7 @@ import { categoriesForCompetition, CLUBS, CUP_CLUBS_BY_CATEGORY, LFF_CLUBS, SEAS
 import { FixtureList } from "@/components/fixture-list";
 import { ClubMark } from "@/components/club-mark";
 import { StandingsTable } from "@/components/standings-table";
+import { CupFinalStandings } from "@/components/cup-final-standings";
 import { SiteHeader } from "@/components/site-header";
 import { TeamGallery } from "@/components/team-gallery";
 import { LffHistory } from "@/components/lff-history";
@@ -136,6 +137,8 @@ export function LeagueApp({ competition }: { competition: Competition }) {
             </figure>
           </section>
         )}
+
+        {competition === "cup" && <CupFinalStandings />}
 
         {competition === "league" && (
           <section className="content-section" id="podios-2026" aria-labelledby="league-podios-title">
