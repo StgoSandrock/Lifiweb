@@ -100,7 +100,7 @@ export function LeagueApp({ competition }: { competition: Competition }) {
           </div>
         </section>
 
-        {competition === "cup" && <CupFinalStandings />}
+        {competition === "cup" && <CupFinalStandings category={category} /> }
 
         <section className="content-section" id={view === "fixture" ? "fixture" : view === "clubs" ? "clubes" : "posiciones"}>
           <div className="section-heading">
