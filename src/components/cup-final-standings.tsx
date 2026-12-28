@@ -1,3 +1,5 @@
+import { ClubMark } from "@/components/club-mark";
+
 const FINAL_STANDINGS = [
   {
     category: "Infantil",
@@ -55,24 +57,39 @@ const FINAL_STANDINGS = [
 
 export function CupFinalStandings() {
   return (
-    <section className="content-section" id="tablas-finales-2026" aria-labelledby="cup-final-standings-title">
+    <section className="content-section cup-final-section" id="tablas-finales-2026" aria-labelledby="cup-final-standings-title">
       <div className="section-heading">
         <div>
           <p className="eyebrow"><span /> LIFI Cup · Clausura 2026</p>
           <h2 id="cup-final-standings-title">Tablas finales oficiales</h2>
         </div>
       </div>
-      <div className="cup-final-grid">
+      <div className="cup-final-list">
         {FINAL_STANDINGS.map(({ category, rows }) => (
-          <article className="cup-final-card" key={category}>
-            <h3>{category}</h3>
-            <div className="cup-final-table-wrap">
-              <table className="cup-final-table">
-                <thead><tr><th>Pos.</th><th>Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead>
+          <article className="cup-final-category" key={category}>
+            <div className="cup-final-category-heading">
+              <h3>{category}</h3>
+              <span>Tabla general</span>
+            </div>
+            <div className="standings-wrap">
+              <table className="standings-table cup-final-table">
+                <caption className="sr-only">Tabla final LIFI Cup ${category} Clausura 2026</caption>
+                <thead>
+                  <tr><th>Pos.</th><th>Club</th><th>PJ</th><th>DG</th><th>PTS</th></tr>
+                </thead>
                 <tbody>
                   {rows.map(([team, played, difference, points], index) => (
                     <tr key={team}>
-                      <td>{index + 1}</td><th scope="row">{team}</th><td>{played}</td><td>{difference}</td><td><strong>{points}</strong></td>
+                      <td data-label="Pos.">{index + 1}</td>
+                      <th scope="row">
+                        <span className="club-cell">
+                          <span className="mark-shell"><ClubMark name={team} size={42} /></span>
+                          <span>{team}</span>
+                        </span>
+                      </th>
+                      <td data-label="PJ">{played}</td>
+                      <td data-label="DG">{difference}</td>
+                      <td data-label="PTS" className="points">{points}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -82,19 +99,22 @@ export function CupFinalStandings() {
         ))}
       </div>
       <style jsx>{`
-        .cup-final-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
-        .cup-final-card { min-width:0; overflow:hidden; border:1px solid var(--line, #e3e5e9); border-radius:16px; background:var(--surface, #fff); }
-        .cup-final-card h3 { margin:0; padding:18px 20px; border-bottom:1px solid var(--line, #e3e5e9); font-size:1.15rem; }
-        .cup-final-table-wrap { overflow-x:auto; }
-        .cup-final-table { width:100%; border-collapse:collapse; font-size:.92rem; white-space:nowrap; }
-        .cup-final-table th,.cup-final-table td { padding:12px 10px; border-bottom:1px solid var(--line, #e3e5e9); text-align:right; }
-        .cup-final-table thead th { color:var(--muted, #687080); font-size:.78rem; font-weight:700; }
-        .cup-final-table th:first-child,.cup-final-table td:first-child { padding-left:16px; text-align:left; }
-        .cup-final-table th:nth-child(2) { text-align:left; }
-        .cup-final-table tbody tr:last-child th,.cup-final-table tbody tr:last-child td { border-bottom:0; }
-        .cup-final-table tbody th { font-weight:600; }
-        .cup-final-table strong { font-weight:800; }
-        @media(max-width:700px) { .cup-final-grid { grid-template-columns:1fr; } }
+        .cup-final-section { padding-top: 54px; }
+        .cup-final-list { display:grid; grid-template-columns:1fr; gap:28px; }
+        .cup-final-category-heading { display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin:0 0 12px; }
+        .cup-final-category-heading h3 { margin:0; color:var(--navy-900); font-size:clamp(20px,2.2vw,27px); font-weight:900; letter-spacing:-.035em; text-transform:uppercase; }
+        .cup-final-category-heading span { color:var(--muted); font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+        .cup-final-table th,.cup-final-table td { padding:15px 12px; }
+        .cup-final-table tbody th { min-width:190px; }
+        .cup-final-table .club-cell { cursor:default; }
+        @media(max-width:700px) {
+          .cup-final-category-heading { align-items:center; }
+          .cup-final-table th,.cup-final-table td { padding:12px 8px; }
+          .cup-final-table tbody th { min-width:150px; }
+          .cup-final-table .mark-shell { width:38px; height:38px; border-radius:10px; padding:4px; }
+          .cup-final-table .mark-shell :global(img) { width:30px !important; height:30px !important; }
+          .cup-final-table .club-cell { gap:8px; font-size:11px; }
+        }
       `}</style>
     </section>
   );
