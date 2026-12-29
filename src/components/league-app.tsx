@@ -8,7 +8,6 @@ import { categoriesForCompetition, CLUBS, CUP_CLUBS_BY_CATEGORY, LFF_CLUBS, SEAS
 import { FixtureList } from "@/components/fixture-list";
 import { ClubMark } from "@/components/club-mark";
 import { StandingsTable } from "@/components/standings-table";
-import { CupFinalStandings } from "@/components/cup-final-standings";
 import { SiteHeader } from "@/components/site-header";
 import { TeamGallery } from "@/components/team-gallery";
 import { LffHistory } from "@/components/lff-history";
@@ -76,7 +75,7 @@ export function LeagueApp({ competition }: { competition: Competition }) {
             <p>{copy.description}</p>
             <div className="hero-actions">
               <a className="primary-button" href="#fixture" onClick={() => setView("fixture")}>Ver fixture <ArrowRight /></a>
-              <a className="secondary-button" href={competition === "cup" ? "#tablas-finales-2026" : "#posiciones"} onClick={() => setView("standings")}>Tabla de posiciones</a>
+              <a className="secondary-button" href="#posiciones" onClick={() => setView("standings")}>Tabla de posiciones</a>
             </div>
           </div>
           <div className="hero-scoreboard" aria-label={`Resumen de ${copy.name}`}>
@@ -100,19 +99,17 @@ export function LeagueApp({ competition }: { competition: Competition }) {
           </div>
         </section>
 
-        {competition === "cup" && <CupFinalStandings category={category} /> }
-
         <section className="content-section" id={view === "fixture" ? "fixture" : view === "clubs" ? "clubes" : "posiciones"}>
           <div className="section-heading">
             <div><p className="eyebrow"><span /> {copy.name} · {categories.find((item) => item.id === category)?.name}</p><h2>{view === "standings" ? "Tabla de posiciones" : view === "fixture" ? "Fixture oficial" : competition === "lff" ? "Equipos y galerías" : "Clubes y planteles"}</h2></div>
             <div className="view-tabs" role="tablist" aria-label="Sección deportiva">
-              {competition !== "cup" && <button role="tab" aria-selected={view === "standings"} className={view === "standings" ? "active" : ""} onClick={() => setView("standings")}><BarChart3 /> Posiciones</button>}
+              <button role="tab" aria-selected={view === "standings"} className={view === "standings" ? "active" : ""} onClick={() => setView("standings")}><BarChart3 /> Posiciones</button>
               <button role="tab" aria-selected={view === "fixture"} className={view === "fixture" ? "active" : ""} onClick={() => setView("fixture")}><CalendarRange /> Fixture</button>
               <button role="tab" aria-selected={view === "clubs"} className={view === "clubs" ? "active" : ""} onClick={() => setView("clubs")}><UsersRound /> {competition === "lff" ? "Equipos" : "Clubes"}</button>
             </div>
           </div>
 
-          {competition !== "cup" && view === "standings" && (standings.length ? <div className="two-column"><StandingsTable standings={standings} onClub={(club) => { setSelectedClub(club); setView("clubs"); }} /><aside className="scorers"><p className="eyebrow"><span /> Goleadores</p><h3>Máximos anotadores</h3>{scorers.length ? <ol>{scorers.map((player, index) => <li key={player.id}><b>{index + 1}</b><span><strong>{player.name}</strong><small>{player.club}</small></span><em>{player.goals}</em></li>)}</ol> : <div className="mini-empty"><CircleAlert /><p>Las estadísticas comenzarán cuando existan resultados oficiales.</p></div>}</aside></div> : <div className="empty-state"><CircleAlert /><h3>Tabla aún no publicada</h3><p>Mostraremos las posiciones cuando existan clubes y partidos confirmados para esta categoría.</p></div>)}
+          {view === "standings" && (standings.length ? <div className="two-column"><StandingsTable standings={standings} onClub={(club) => { setSelectedClub(club); setView("clubs"); }} /><aside className="scorers"><p className="eyebrow"><span /> Goleadores</p><h3>Máximos anotadores</h3>{scorers.length ? <ol>{scorers.map((player, index) => <li key={player.id}><b>{index + 1}</b><span><strong>{player.name}</strong><small>{player.club}</small></span><em>{player.goals}</em></li>)}</ol> : <div className="mini-empty"><CircleAlert /><p>Las estadísticas comenzarán cuando existan resultados oficiales.</p></div>}</aside></div> : <div className="empty-state"><CircleAlert /><h3>Tabla aún no publicada</h3><p>Mostraremos las posiciones cuando existan clubes y partidos confirmados para esta categoría.</p></div>)}
           {view === "fixture" && <FixtureList matches={filteredMatches} />}
           {view === "clubs" && <ClubRosters clubs={visibleClubs} players={filteredPlayers} photos={filteredPhotos} selectedClub={selectedClub} onSelect={setSelectedClub} />}
         </section>
