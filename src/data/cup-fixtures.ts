@@ -13,106 +13,522 @@ const WEEK_BY_ROUND: Readonly<Record<number, string>> = {
 };
 
 const CUP_RESULT_OVERRIDES: Readonly<Record<string, readonly [number, number]>> = {
-  "cup-2026-mini-f9-p1": [3, 0],
-  "cup-2026-pre-peque-f9-p2": [1, 9],
-  "cup-2026-pre-peque-f4-p4": [4, 2],
-  // PRE PEQUE
-  "cup-2026-pre-peque-f1-p1": [0, 8],
-  "cup-2026-pre-peque-f1-p3": [3, 2],
-  "cup-2026-pre-peque-f1-p4": [3, 4],
-  "cup-2026-pre-peque-f2-p1": [1, 3],
-  "cup-2026-pre-peque-f2-p4": [2, 1],
-  "cup-2026-pre-peque-f3-p1": [3, 5],
-  "cup-2026-pre-peque-f3-p2": [6, 0],
-  "cup-2026-pre-peque-f3-p3": [3, 2],
-  "cup-2026-pre-peque-f4-p1": [0, 16],
-  "cup-2026-pre-peque-f4-p3": [1, 2],
-  "cup-2026-pre-peque-f7-p1": [6, 3],
-  "cup-2026-pre-peque-f8-p2": [7, 3],
-    "cup-2026-pre-peque-f6-p3": [1, 4],
-  "cup-2026-pre-peque-f4-p2": [5, 1],
-  "cup-2026-pre-peque-f5-p3": [3, 4],
-  "cup-2026-pre-peque-f6-p1": [4, 3],
-  "cup-2026-pre-peque-f6-p2": [8, 3],
-  "cup-2026-pre-peque-f8-p4": [7, 1],
-  "cup-2026-pre-peque-f7-p2": [3, 6],
-  "cup-2026-pre-peque-f5-p1": [0, 9],
-  "cup-2026-pre-peque-f3-p4": [5, 5],
-  "cup-2026-pre-peque-f9-p1": [2, 7],
-  "cup-2026-pre-peque-f7-p4": [0, 3],
-  // PEQUE
-  "cup-2026-peque-f3-p4": [3, 1],
-  "cup-2026-peque-f1-p1": [2, 2],
-  "cup-2026-peque-f1-p2": [4, 2],
-  "cup-2026-peque-f1-p3": [3, 2],
-  "cup-2026-peque-f2-p4": [4, 2],
-  "cup-2026-peque-f2-p5": [0, 2],
-  "cup-2026-peque-f3-p1": [7, 2],
-  "cup-2026-peque-f3-p2": [1, 1],
-  "cup-2026-peque-f3-p3": [6, 3],
-  "cup-2026-peque-f3-p5": [1, 0],
-  "cup-2026-peque-f4-p1": [12, 2],
-  "cup-2026-peque-f4-p2": [0, 1],
-  "cup-2026-peque-f4-p3": [1, 0],
-  "cup-2026-peque-f4-p4": [6, 2],
-  "cup-2026-peque-f4-p5": [4, 1],
-  "cup-2026-peque-f7-p3": [0, 6],
-  "cup-2026-peque-f8-p1": [5, 3],
-  "cup-2026-peque-f8-p2": [8, 0],
-    "cup-2026-peque-f5-p3": [3, 3],
-    "cup-2026-peque-f6-p1": [2, 10],
-  "cup-2026-peque-f2-p1": [5, 0],
-  "cup-2026-peque-f6-p5": [4, 3],
-  "cup-2026-peque-f8-p3": [6, 1],
-  "cup-2026-peque-f6-p2": [6, 3],
-  "cup-2026-peque-f8-p4": [3, 0],
-  "cup-2026-peque-f6-p3": [4, 2],
-  "cup-2026-peque-f7-p2": [10, 0],
-  "cup-2026-peque-f5-p5": [6, 2],
-  "cup-2026-peque-f5-p1": [0, 3],
-  "cup-2026-peque-f1-p5": [4, 0],
-  "cup-2026-peque-f5-p4": [0, 3],
-  "cup-2026-peque-f7-p5": [3, 5],
-  "cup-2026-peque-f9-p2": [3, 3],
-  // MINI
-  "cup-2026-mini-f8-p4": [0, 3],
-  "cup-2026-mini-f1-p3": [3, 2],
-  "cup-2026-mini-f1-p4": [1, 2],
-  "cup-2026-mini-f2-p2": [3, 3],
-  "cup-2026-mini-f2-p3": [2, 0],
-  "cup-2026-mini-f2-p4": [1, 0],
-  "cup-2026-mini-f3-p1": [0, 3],
-  "cup-2026-mini-f3-p4": [2, 0],
-  "cup-2026-mini-f4-p1": [11, 3],
-  "cup-2026-mini-f4-p2": [3, 1],
-  "cup-2026-mini-f4-p3": [2, 1],
-  "cup-2026-mini-f5-p2": [4, 1],
-  "cup-2026-mini-f5-p4": [2, 1],
-  "cup-2026-mini-f6-p4": [1, 1],
-  "cup-2026-mini-f7-p4": [5, 2],
-  "cup-2026-mini-f8-p1": [4, 2],
-  "cup-2026-mini-f9-p3": [0, 9],
-  "cup-2026-mini-f9-p4": [2, 3],
-    "cup-2026-mini-f2-p1": [2, 2],
-  "cup-2026-mini-f5-p1": [5, 0],
-  "cup-2026-mini-f7-p3": [0, 4],
-  "cup-2026-mini-f7-p2": [5, 1],
-  "cup-2026-mini-f8-p2": [6, 1],
-  "cup-2026-mini-f1-p2": [4, 2],
-  "cup-2026-mini-f8-p3": [4, 1],
-  "cup-2026-mini-f3-p3": [0, 3],
-  "cup-2026-mini-f6-p1": [0, 3],
-  "cup-2026-mini-f5-p3": [4, 1],
-  // INFANTIL
-  "cup-2026-infantil-f1-p1": [1, 1],
-  "cup-2026-infantil-f1-p2": [3, 2],
-  "cup-2026-infantil-f2-p1": [0, 1],
-  "cup-2026-infantil-f2-p2": [5, 2],
-  "cup-2026-infantil-f3-p2": [1, 3],
-  "cup-2026-infantil-f4-p1": [3, 1],
-  "cup-2026-infantil-f4-p2": [0, 3],
-  "cup-2026-infantil-f6-p2": [1, 0],
-  "cup-2026-infantil-f5-p2": [3, 3],
+  "cup-2026-pre-peque-f1-p1": [
+    0,
+    8
+  ],
+  "cup-2026-pre-peque-f1-p2": [
+    6,
+    1
+  ],
+  "cup-2026-pre-peque-f1-p3": [
+    3,
+    2
+  ],
+  "cup-2026-pre-peque-f1-p4": [
+    3,
+    4
+  ],
+  "cup-2026-pre-peque-f2-p1": [
+    1,
+    3
+  ],
+  "cup-2026-pre-peque-f2-p2": [
+    0,
+    0
+  ],
+  "cup-2026-pre-peque-f2-p3": [
+    0,
+    0
+  ],
+  "cup-2026-pre-peque-f2-p4": [
+    2,
+    1
+  ],
+  "cup-2026-pre-peque-f3-p1": [
+    3,
+    5
+  ],
+  "cup-2026-pre-peque-f3-p2": [
+    6,
+    0
+  ],
+  "cup-2026-pre-peque-f3-p3": [
+    3,
+    2
+  ],
+  "cup-2026-pre-peque-f3-p4": [
+    5,
+    5
+  ],
+  "cup-2026-pre-peque-f4-p1": [
+    0,
+    15
+  ],
+  "cup-2026-pre-peque-f4-p2": [
+    5,
+    1
+  ],
+  "cup-2026-pre-peque-f4-p3": [
+    1,
+    2
+  ],
+  "cup-2026-pre-peque-f4-p4": [
+    4,
+    2
+  ],
+  "cup-2026-pre-peque-f5-p1": [
+    0,
+    10
+  ],
+  "cup-2026-pre-peque-f5-p2": [
+    0,
+    0
+  ],
+  "cup-2026-pre-peque-f5-p3": [
+    3,
+    4
+  ],
+  "cup-2026-pre-peque-f5-p4": [
+    3,
+    6
+  ],
+  "cup-2026-pre-peque-f6-p1": [
+    4,
+    3
+  ],
+  "cup-2026-pre-peque-f6-p2": [
+    8,
+    3
+  ],
+  "cup-2026-pre-peque-f6-p3": [
+    1,
+    3
+  ],
+  "cup-2026-pre-peque-f6-p4": [
+    4,
+    7
+  ],
+  "cup-2026-pre-peque-f7-p1": [
+    6,
+    3
+  ],
+  "cup-2026-pre-peque-f7-p2": [
+    3,
+    6
+  ],
+  "cup-2026-pre-peque-f7-p3": [
+    4,
+    0
+  ],
+  "cup-2026-pre-peque-f7-p4": [
+    0,
+    3
+  ],
+  "cup-2026-pre-peque-f8-p1": [
+    6,
+    2
+  ],
+  "cup-2026-pre-peque-f8-p2": [
+    7,
+    3
+  ],
+  "cup-2026-pre-peque-f8-p3": [
+    2,
+    5
+  ],
+  "cup-2026-pre-peque-f8-p4": [
+    7,
+    1
+  ],
+  "cup-2026-pre-peque-f9-p1": [
+    2,
+    7
+  ],
+  "cup-2026-pre-peque-f9-p2": [
+    1,
+    8
+  ],
+  "cup-2026-pre-peque-f9-p3": [
+    1,
+    3
+  ],
+  "cup-2026-pre-peque-f9-p4": [
+    0,
+    0
+  ],
+  "cup-2026-peque-f1-p1": [
+    2,
+    2
+  ],
+  "cup-2026-peque-f1-p2": [
+    4,
+    2
+  ],
+  "cup-2026-peque-f1-p3": [
+    3,
+    2
+  ],
+  "cup-2026-peque-f1-p4": [
+    3,
+    7
+  ],
+  "cup-2026-peque-f1-p5": [
+    4,
+    0
+  ],
+  "cup-2026-peque-f2-p1": [
+    5,
+    0
+  ],
+  "cup-2026-peque-f2-p2": [
+    0,
+    0
+  ],
+  "cup-2026-peque-f2-p3": [
+    0,
+    8
+  ],
+  "cup-2026-peque-f2-p4": [
+    4,
+    2
+  ],
+  "cup-2026-peque-f2-p5": [
+    0,
+    2
+  ],
+  "cup-2026-peque-f3-p1": [
+    7,
+    2
+  ],
+  "cup-2026-peque-f3-p2": [
+    1,
+    1
+  ],
+  "cup-2026-peque-f3-p3": [
+    6,
+    3
+  ],
+  "cup-2026-peque-f3-p4": [
+    3,
+    1
+  ],
+  "cup-2026-peque-f3-p5": [
+    1,
+    0
+  ],
+  "cup-2026-peque-f4-p1": [
+    12,
+    2
+  ],
+  "cup-2026-peque-f4-p2": [
+    0,
+    1
+  ],
+  "cup-2026-peque-f4-p3": [
+    1,
+    0
+  ],
+  "cup-2026-peque-f4-p4": [
+    6,
+    2
+  ],
+  "cup-2026-peque-f4-p5": [
+    4,
+    1
+  ],
+  "cup-2026-peque-f5-p1": [
+    0,
+    3
+  ],
+  "cup-2026-peque-f5-p2": [
+    2,
+    2
+  ],
+  "cup-2026-peque-f5-p3": [
+    3,
+    3
+  ],
+  "cup-2026-peque-f5-p4": [
+    0,
+    3
+  ],
+  "cup-2026-peque-f5-p5": [
+    6,
+    2
+  ],
+  "cup-2026-peque-f6-p1": [
+    2,
+    10
+  ],
+  "cup-2026-peque-f6-p2": [
+    6,
+    3
+  ],
+  "cup-2026-peque-f6-p3": [
+    4,
+    2
+  ],
+  "cup-2026-peque-f6-p4": [
+    9,
+    1
+  ],
+  "cup-2026-peque-f6-p5": [
+    4,
+    3
+  ],
+  "cup-2026-peque-f7-p1": [
+    4,
+    2
+  ],
+  "cup-2026-peque-f7-p2": [
+    10,
+    0
+  ],
+  "cup-2026-peque-f7-p3": [
+    0,
+    6
+  ],
+  "cup-2026-peque-f7-p4": [
+    0,
+    0
+  ],
+  "cup-2026-peque-f7-p5": [
+    3,
+    5
+  ],
+  "cup-2026-peque-f8-p1": [
+    5,
+    3
+  ],
+  "cup-2026-peque-f8-p2": [
+    8,
+    0
+  ],
+  "cup-2026-peque-f8-p3": [
+    6,
+    1
+  ],
+  "cup-2026-peque-f8-p4": [
+    3,
+    0
+  ],
+  "cup-2026-peque-f8-p5": [
+    0,
+    0
+  ],
+  "cup-2026-peque-f9-p1": [
+    2,
+    3
+  ],
+  "cup-2026-peque-f9-p2": [
+    3,
+    3
+  ],
+  "cup-2026-peque-f9-p3": [
+    1,
+    7
+  ],
+  "cup-2026-peque-f9-p4": [
+    0,
+    11
+  ],
+  "cup-2026-peque-f9-p5": [
+    3,
+    1
+  ],
+  "cup-2026-mini-f1-p1": [
+    3,
+    3
+  ],
+  "cup-2026-mini-f1-p2": [
+    4,
+    2
+  ],
+  "cup-2026-mini-f1-p3": [
+    3,
+    2
+  ],
+  "cup-2026-mini-f1-p4": [
+    1,
+    2
+  ],
+  "cup-2026-mini-f2-p1": [
+    2,
+    2
+  ],
+  "cup-2026-mini-f2-p2": [
+    3,
+    3
+  ],
+  "cup-2026-mini-f2-p3": [
+    2,
+    0
+  ],
+  "cup-2026-mini-f2-p4": [
+    0,
+    1
+  ],
+  "cup-2026-mini-f3-p1": [
+    0,
+    3
+  ],
+  "cup-2026-mini-f3-p2": [
+    3,
+    2
+  ],
+  "cup-2026-mini-f3-p3": [
+    0,
+    3
+  ],
+  "cup-2026-mini-f3-p4": [
+    2,
+    0
+  ],
+  "cup-2026-mini-f4-p1": [
+    11,
+    3
+  ],
+  "cup-2026-mini-f4-p2": [
+    3,
+    1
+  ],
+  "cup-2026-mini-f4-p3": [
+    2,
+    1
+  ],
+  "cup-2026-mini-f4-p4": [
+    0,
+    3
+  ],
+  "cup-2026-mini-f5-p1": [
+    5,
+    0
+  ],
+  "cup-2026-mini-f5-p2": [
+    4,
+    1
+  ],
+  "cup-2026-mini-f5-p3": [
+    4,
+    1
+  ],
+  "cup-2026-mini-f5-p4": [
+    2,
+    1
+  ],
+  "cup-2026-mini-f6-p1": [
+    0,
+    4
+  ],
+  "cup-2026-mini-f6-p2": [
+    0,
+    0
+  ],
+  "cup-2026-mini-f6-p3": [
+    0,
+    0
+  ],
+  "cup-2026-mini-f6-p4": [
+    1,
+    1
+  ],
+  "cup-2026-mini-f7-p1": [
+    3,
+    0
+  ],
+  "cup-2026-mini-f7-p2": [
+    5,
+    1
+  ],
+  "cup-2026-mini-f7-p3": [
+    2,
+    3
+  ],
+  "cup-2026-mini-f7-p4": [
+    5,
+    2
+  ],
+  "cup-2026-mini-f8-p1": [
+    4,
+    2
+  ],
+  "cup-2026-mini-f8-p2": [
+    5,
+    1
+  ],
+  "cup-2026-mini-f8-p3": [
+    4,
+    1
+  ],
+  "cup-2026-mini-f8-p4": [
+    0,
+    3
+  ],
+  "cup-2026-mini-f9-p1": [
+    3,
+    0
+  ],
+  "cup-2026-mini-f9-p2": [
+    3,
+    2
+  ],
+  "cup-2026-mini-f9-p3": [
+    0,
+    9
+  ],
+  "cup-2026-mini-f9-p4": [
+    2,
+    3
+  ],
+  "cup-2026-infantil-f1-p1": [
+    3,
+    1
+  ],
+  "cup-2026-infantil-f1-p2": [
+    3,
+    2
+  ],
+  "cup-2026-infantil-f2-p1": [
+    3,
+    2
+  ],
+  "cup-2026-infantil-f2-p2": [
+    3,
+    3
+  ],
+  "cup-2026-infantil-f3-p1": [
+    4,
+    1
+  ],
+  "cup-2026-infantil-f3-p2": [
+    1,
+    3
+  ],
+  "cup-2026-infantil-f4-p1": [
+    1,
+    1
+  ],
+  "cup-2026-infantil-f4-p2": [
+    0,
+    3
+  ],
+  "cup-2026-infantil-f5-p1": [
+    1,
+    0
+  ],
+  "cup-2026-infantil-f5-p2": [
+    5,
+    2
+  ],
+  "cup-2026-infantil-f6-p1": [
+    0,
+    0
+  ],
+  "cup-2026-infantil-f6-p2": [
+    1,
+    0
+  ]
 };
 
 const CUP_MATCH_DETAILS: Readonly<Record<string, Partial<Pick<Match, "date" | "time" | "venue">>>> = {
